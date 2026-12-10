@@ -290,6 +290,38 @@ def test_observation_sequence_uses_manifest_star_roi_method():
     assert star_roi.text == "1"
 
 
+@pytest.mark.parametrize(
+    ("occultation", "expected"),
+    [(False, "False"), (True, "True")],
+)
+def test_observation_sequence_emits_occultation_flag(occultation, expected):
+    visit = ET.Element("Visit")
+    start = datetime(2026, 1, 3, 0, 0, 0)
+    stop = start + timedelta(minutes=10)
+
+    sequence = observation_sequence(
+        visit,
+        "001",
+        "DemoStar",
+        "0",
+        start,
+        stop,
+        123.0,
+        -45.0,
+        pd.DataFrame(),
+        occultation=occultation,
+    )
+
+    observational_parameters = sequence.find("Observational_Parameters")
+    assert observational_parameters is not None
+    assert [child.tag for child in observational_parameters][:3] == [
+        "Target",
+        "Priority",
+        "Occultation",
+    ]
+    assert observational_parameters.findtext("Occultation") == expected
+
+
 def test_visit_id_formatting_matches_legacy_quirk(tmp_path, monkeypatch):
     """Test that Visit IDs use legacy's quirky padding formula.
     

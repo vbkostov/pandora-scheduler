@@ -24,6 +24,7 @@ def observation_sequence(
     ra,
     dec,
     targ_info: pd.DataFrame,
+    occultation: bool = False,
 ):
     """Create an Observation_Sequence XML element.
 
@@ -37,6 +38,7 @@ def observation_sequence(
         ra: Right Ascension
         dec: Declination
         targ_info: DataFrame containing target parameters (NIRDA/VDA)
+        occultation: Whether this sequence is an occultation observation
 
     Returns:
         The created sequence Element
@@ -45,7 +47,7 @@ def observation_sequence(
     ET.SubElement(sequence_element, "ID").text = obs_seq_id
 
     observational_parameters = _build_observational_parameters(
-        target_name, priority, start, stop, ra, dec
+        target_name, priority, start, stop, ra, dec, occultation
     )
 
     obs_parameters = ET.SubElement(sequence_element, "Observational_Parameters")
@@ -67,7 +69,9 @@ def observation_sequence(
     return sequence_element
 
 
-def _build_observational_parameters(target_name, priority, start, stop, ra, dec):
+def _build_observational_parameters(
+    target_name, priority, start, stop, ra, dec, occultation=False
+):
     """Build dictionary of observational parameters."""
 
     def _to_datetime(val):
@@ -114,6 +118,7 @@ def _build_observational_parameters(target_name, priority, start, stop, ra, dec)
     return {
         "Target": target_name,
         "Priority": f"{priority}",
+        "Occultation": bool(occultation),
         "Timing": ["Start", "Stop", start_format, stop_format],
         "Boresight": ["RA", "DEC", ra_value, dec_value],
     }

@@ -415,6 +415,11 @@ python3 scripts/visualizer.py \
   --out output_20261109_20261207/visualizer_HD_29037_visibility.png
 ```
 
+Every XML observation sequence includes an `Occultation` flag immediately after
+`Priority` in `Observational_Parameters`. It is `True` for occultation-assigned
+sequences and `False` for science and Free Time sequences. This records the
+calendar sequence type; it does not indicate a planet's physical eclipse state.
+
 ## Experimental 10 HJs + ToOs Wrapper
 
 This is separate from the main `run_scheduler.py` pipeline.

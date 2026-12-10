@@ -200,6 +200,7 @@ def _build_replacement_sequence(
         float(row["RA"]),
         float(row["DEC"]),
         target_info,
+        occultation=True,
     )
     replacement = parent[0]
     _qualify(replacement, namespace)

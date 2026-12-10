@@ -662,6 +662,7 @@ class _ScienceCalendarBuilder:
                 ra_occ,
                 dec_occ,
                 occ_info if occ_info is not None else pd.DataFrame(),
+                occultation=True,
             )
             duration_minutes = (next_value - current).total_seconds() / 60.0
             self._record_sequence_provenance(
@@ -1920,6 +1921,7 @@ class _ScienceCalendarBuilder:
                 chunk.ra,
                 chunk.dec,
                 chunk.info if chunk.info is not None else pd.DataFrame(),
+                occultation=True,
             )
             occ_visibility_fraction, occ_visible_minutes, occ_non_visible_minutes = (
                 self._occultation_visibility_stats(chunk.target, chunk.start, chunk.stop)
