@@ -100,7 +100,7 @@
     "skip_manifests": false,
     "generate_visibility": true,
 
-    "visibility_gmat": "/Users/vkostov/Documents/GitHub/pandora-scheduler/gmat/PAN-GMAT-SCI-20261117-VF20261117-EX20281117.txt",
+    "visibility_gmat": "/Users/vkostov/Documents/GitHub/pandora-scheduler/gmat/PAN-GMAT-SCI-20261215-VF-20260111-EX-20280510-R001.txt",
     "write_all_targets_csv": false,
     "too_list_csv": "/Users/vkostov/Documents/GitHub/pandora-scheduler/output_20270111_20280410/ToO_list.csv"
   },
