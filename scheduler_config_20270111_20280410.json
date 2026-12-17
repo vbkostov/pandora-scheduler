@@ -57,7 +57,7 @@
   "parallel_workers": 13,
   "write_run_config_manifest": true,
 
-  "exoplanet_only_mode": false,
+  "exoplanet_only_mode": true,
   "primary_only_mode": true,
   
   "use_target_list_for_occultations": false,
